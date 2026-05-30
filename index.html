@@ -1,0 +1,1322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Writing — Band 8+ Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;1,300&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+/* ─────────────────────────────── RESET ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+
+/* ─────────────────────────────── TOKENS ─────────────────────────────── */
+:root {
+  --bg:       #0C0E14;
+  --surface:  #131620;
+  --surface2: #1A1E2C;
+  --surface3: #222739;
+  --border:   rgba(255,255,255,0.06);
+  --border2:  rgba(255,255,255,0.11);
+
+  --ink:      #E9EBF4;
+  --ink2:     #8D94B0;
+  --ink3:     #505672;
+
+  --gold:     #F0C060;
+  --gold-bg:  rgba(240,192,96,0.08);
+  --gold-bd:  rgba(240,192,96,0.18);
+
+  --sky:      #6CA0E8;
+  --sky-bg:   rgba(108,160,232,0.08);
+  --sky-bd:   rgba(108,160,232,0.18);
+
+  --sage:     #52C99A;
+  --sage-bg:  rgba(82,201,154,0.08);
+  --sage-bd:  rgba(82,201,154,0.18);
+
+  --flame:    #E8824C;
+  --flame-bg: rgba(232,130,76,0.08);
+  --flame-bd: rgba(232,130,76,0.18);
+
+  --rose:     #E06060;
+  --rose-bg:  rgba(224,96,96,0.08);
+  --rose-bd:  rgba(224,96,96,0.18);
+
+  --violet:   #9B80E8;
+  --violet-bg:rgba(155,128,232,0.08);
+  --violet-bd:rgba(155,128,232,0.18);
+
+  --sidebar-w: 248px;
+  --topbar-h:  56px;
+}
+
+/* ─────────────────────────────── BASE ─────────────────────────────── */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─────────────────────────────── TOP BAR ─────────────────────────────── */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--topbar-h);
+  background: rgba(12,14,20,0.96);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border2);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 0;
+}
+.topbar-brand {
+  display: flex; align-items: baseline; gap: 10px;
+  padding-right: 20px;
+  border-right: 1px solid var(--border2);
+  margin-right: 20px;
+}
+.topbar-brand h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 600;
+  color: var(--gold); letter-spacing: -0.3px;
+}
+.topbar-brand span {
+  font-size: 12px; color: var(--ink3); font-weight: 300;
+}
+.task-switcher { display: flex; gap: 4px; }
+.tsw-btn {
+  padding: 6px 16px; border-radius: 6px; font-size: 13px; font-weight: 500;
+  border: none; cursor: pointer; transition: all .2s;
+  color: var(--ink2); background: transparent;
+}
+.tsw-btn:hover { color: var(--ink); background: var(--surface3); }
+.tsw-btn.on { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-bd); }
+.topbar-right { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.band-pill {
+  font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 20px;
+  background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-bd);
+  letter-spacing: .03em;
+}
+
+/* ─────────────────────────────── SIDEBAR ─────────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: var(--topbar-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow-y: auto; padding: 24px 0 40px;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 3px; }
+
+.sb-group { margin-bottom: 28px; }
+.sb-group-label {
+  font-size: 10px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink3);
+  padding: 0 18px 10px; display: block;
+}
+.sb-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 18px; text-decoration: none;
+  font-size: 13px; color: var(--ink2);
+  border-left: 2px solid transparent;
+  transition: all .15s; cursor: pointer;
+}
+.sb-link:hover { color: var(--ink); background: var(--surface2); }
+.sb-link.active {
+  color: var(--gold); background: var(--gold-bg);
+  border-left-color: var(--gold);
+}
+.sb-icon { font-size: 15px; line-height: 1; flex-shrink: 0; }
+
+/* ─────────────────────────────── MAIN ─────────────────────────────── */
+.main {
+  margin-left: var(--sidebar-w);
+  padding-top: var(--topbar-h);
+  min-height: 100vh;
+}
+.content { max-width: 820px; padding: 48px 52px 80px; }
+
+.task-panel { display: none; }
+.task-panel.on { display: block; }
+
+/* ─────────────────────────────── HERO ─────────────────────────────── */
+.hero {
+  margin-bottom: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: 40px; font-weight: 700; line-height: 1.1;
+  color: var(--ink); margin-bottom: 14px; letter-spacing: -1px;
+}
+.hero-desc { font-size: 14.5px; color: var(--ink2); line-height: 1.75; max-width: 560px; }
+.hero-stats {
+  display: flex; gap: 16px; margin-top: 28px; flex-wrap: wrap;
+}
+.hstat {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 10px; padding: 14px 20px; text-align: center;
+  min-width: 100px;
+}
+.hstat-n {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 600; color: var(--gold); line-height: 1;
+}
+.hstat-l { font-size: 11px; color: var(--ink2); margin-top: 5px; line-height: 1.3; }
+
+/* ─────────────────────────────── CHAPTER ─────────────────────────────── */
+.chapter {
+  margin-bottom: 72px;
+  scroll-margin-top: calc(var(--topbar-h) + 28px);
+}
+.chapter-hd {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 28px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.chapter-badge {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0; margin-top: 2px;
+}
+.cb-sky    { background: var(--sky-bg);    border: 1px solid var(--sky-bd);    }
+.cb-sage   { background: var(--sage-bg);   border: 1px solid var(--sage-bd);   }
+.cb-flame  { background: var(--flame-bg);  border: 1px solid var(--flame-bd);  }
+.cb-violet { background: var(--violet-bg); border: 1px solid var(--violet-bd); }
+.cb-rose   { background: var(--rose-bg);   border: 1px solid var(--rose-bd);   }
+.cb-gold   { background: var(--gold-bg);   border: 1px solid var(--gold-bd);   }
+.chapter-hd-text h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px; font-weight: 600; color: var(--ink);
+  letter-spacing: -0.4px; line-height: 1.2;
+}
+.chapter-hd-text p { font-size: 13px; color: var(--ink3); margin-top: 4px; }
+
+/* ─────────────────────────────── RULE GRID ─────────────────────────────── */
+.rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px; padding: 18px;
+}
+.rc-title {
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.rc-sky    { color: var(--sky);    }
+.rc-sage   { color: var(--sage);   }
+.rc-flame  { color: var(--flame);  }
+.rc-rose   { color: var(--rose);   }
+.rc-violet { color: var(--violet); }
+.rc-gold   { color: var(--gold);   }
+.rule-card ul { list-style: none; }
+.rule-card li {
+  font-size: 13px; color: var(--ink2);
+  padding: 5px 0 5px 18px; position: relative;
+  border-bottom: 1px solid var(--border); line-height: 1.5;
+}
+.rule-card li:last-child { border-bottom: none; }
+.rule-card li::before {
+  content: '›'; position: absolute; left: 4px;
+  color: var(--ink3); font-weight: 600;
+}
+
+/* ─────────────────────────────── VOCAB ─────────────────────────────── */
+.vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 32px; }
+.vocab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+}
+.vc-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+.vocab-row {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 4px 0; border-bottom: 1px solid var(--border);
+}
+.vocab-row:last-child { border-bottom: none; }
+.vr-word { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--ink); font-weight: 500; flex-shrink: 0; }
+.vr-def  { font-size: 12px; color: var(--ink3); }
+
+/* ─────────────────────────────── CALLOUT ─────────────────────────────── */
+.callout {
+  display: flex; gap: 14px; align-items: flex-start;
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 24px;
+}
+.callout-gold   { background: var(--gold-bg);   border: 1px solid var(--gold-bd);   }
+.callout-sky    { background: var(--sky-bg);     border: 1px solid var(--sky-bd);    }
+.callout-rose   { background: var(--rose-bg);    border: 1px solid var(--rose-bd);   }
+.callout-sage   { background: var(--sage-bg);    border: 1px solid var(--sage-bd);   }
+.callout-icon   { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.callout-text strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.callout-text p { font-size: 13px; line-height: 1.6; }
+.callout-gold .callout-text strong,
+.callout-gold .callout-text p  { color: #d4a030; }
+.callout-sky  .callout-text strong,
+.callout-sky  .callout-text p  { color: #88b4e8; }
+.callout-rose .callout-text strong,
+.callout-rose .callout-text p  { color: #d88080; }
+.callout-sage .callout-text strong,
+.callout-sage .callout-text p  { color: #60c090; }
+
+/* ─────────────────────────────── TABS (template / answer) ─────────────────────────────── */
+.tab-bar { display: flex; gap: 2px; margin-bottom: 0; border-bottom: 1px solid var(--border2); }
+.tab-btn {
+  padding: 9px 18px; font-size: 12.5px; font-weight: 500;
+  color: var(--ink3); background: transparent; border: none;
+  cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; transition: all .15s;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.on { color: var(--gold); border-bottom-color: var(--gold); }
+.tab-panel { display: none; }
+.tab-panel.on { display: block; }
+
+/* ─────────────────────────────── TEMPLATE ─────────────────────────────── */
+.tpl-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px; overflow: hidden;
+  margin-bottom: 0;
+}
+.tpl-hd {
+  padding: 12px 18px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.tpl-hd-left { font-size: 12.5px; font-weight: 500; color: var(--ink2); }
+.tpl-hd-pill {
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: 20px; background: var(--gold-bg);
+  color: var(--gold); border: 1px solid var(--gold-bd);
+}
+.tpl-body { padding: 20px; }
+.tpl-para { margin-bottom: 18px; }
+.tpl-para:last-child { margin-bottom: 0; }
+.tpl-label {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 600; letter-spacing: .07em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
+  margin-bottom: 8px;
+}
+.tl-sky    { background: var(--sky-bg);    color: var(--sky);    border: 1px solid var(--sky-bd);    }
+.tl-sage   { background: var(--sage-bg);   color: var(--sage);   border: 1px solid var(--sage-bd);   }
+.tl-flame  { background: var(--flame-bg);  color: var(--flame);  border: 1px solid var(--flame-bd);  }
+.tl-rose   { background: var(--rose-bg);   color: var(--rose);   border: 1px solid var(--rose-bd);   }
+.tpl-text {
+  font-size: 14px; line-height: 2;
+  background: var(--surface2); border-radius: 8px;
+  padding: 14px 16px; color: var(--ink);
+  border: 1px solid var(--border);
+}
+.ph {
+  display: inline-block;
+  background: rgba(240,192,96,0.13); color: var(--gold);
+  border-radius: 4px; padding: 0 6px;
+  font-size: 12px; font-weight: 500;
+  border: 1px solid var(--gold-bd);
+}
+
+/* ─────────────────────────────── MODEL ANSWER ─────────────────────────────── */
+.answer-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px; overflow: hidden;
+}
+.answer-hd {
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--surface2) 0%, rgba(240,192,96,0.05) 100%);
+  border-bottom: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.answer-hd-left { display: flex; align-items: center; gap: 10px; }
+.answer-hd-title { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.answer-chips { display: flex; gap: 6px; }
+.achip {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+}
+.ac-gold   { background: var(--gold-bg);   color: var(--gold);   border: 1px solid var(--gold-bd);   }
+.ac-sky    { background: var(--sky-bg);    color: var(--sky);    border: 1px solid var(--sky-bd);    }
+.ac-sage   { background: var(--sage-bg);   color: var(--sage);   border: 1px solid var(--sage-bd);   }
+
+.question-strip {
+  margin: 16px 20px 0;
+  background: var(--surface2);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+}
+.qs-label { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+.qs-text { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+.chart-area {
+  margin: 16px 20px 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px;
+}
+.chart-title { font-size: 12px; color: var(--ink3); text-align: center; margin-bottom: 14px; }
+.chart-legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+.cl-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink2); }
+.cl-dot { width: 20px; height: 3px; border-radius: 2px; }
+
+.answer-body { padding: 20px; }
+.answer-para { display: flex; gap: 14px; margin-bottom: 18px; }
+.answer-para:last-child { margin-bottom: 0; }
+.ap-badge {
+  font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  white-space: nowrap; height: fit-content; margin-top: 3px; flex-shrink: 0;
+  letter-spacing: .04em;
+}
+.apb-sky    { background: var(--sky-bg);    color: var(--sky);    border: 1px solid var(--sky-bd);    }
+.apb-sage   { background: var(--sage-bg);   color: var(--sage);   border: 1px solid var(--sage-bd);   }
+.apb-flame  { background: var(--flame-bg);  color: var(--flame);  border: 1px solid var(--flame-bd);  }
+.apb-rose   { background: var(--rose-bg);   color: var(--rose);   border: 1px solid var(--rose-bd);   }
+.ap-text { font-size: 14px; line-height: 1.85; color: var(--ink); }
+.hl-gold  { background: rgba(240,192,96,0.14); border-bottom: 1px solid rgba(240,192,96,0.35); border-radius: 2px; padding: 0 2px; }
+.hl-sky   { background: rgba(108,160,232,0.12); border-bottom: 1px solid rgba(108,160,232,0.35); border-radius: 2px; padding: 0 2px; }
+.hl-sage  { background: rgba(82,201,154,0.12);  border-bottom: 1px solid rgba(82,201,154,0.35);  border-radius: 2px; padding: 0 2px; }
+
+/* ─────────────────────────────── COMPARE TABLE ─────────────────────────────── */
+.ctable-wrap { overflow-x: auto; margin-bottom: 32px; }
+.ctable {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px;
+}
+.ctable th {
+  font-size: 10.5px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink3);
+  padding: 10px 14px; text-align: left;
+  border-bottom: 1px solid var(--border2);
+  background: var(--surface2);
+}
+.ctable td {
+  padding: 11px 14px; color: var(--ink2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top; line-height: 1.55;
+}
+.ctable td:first-child { font-weight: 500; color: var(--ink); width: 100px; }
+.ctable tr:last-child td { border-bottom: none; }
+.ctable .good { color: var(--sage); }
+.ctable .bad  { color: var(--rose); }
+.ctable tr:hover td { background: var(--surface2); }
+
+/* ─────────────────────────────── PARAGRAPH STRUCTURE BOX ─────────────────────────────── */
+.para-struct { display: flex; flex-direction: column; gap: 3px; margin-bottom: 28px; }
+.ps-row { display: flex; overflow: hidden; border-radius: 8px; }
+.ps-pill {
+  flex-shrink: 0; width: 52px; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; letter-spacing: .05em;
+}
+.ps-sky    { background: var(--sky-bg);    color: var(--sky);    }
+.ps-sage   { background: var(--sage-bg);   color: var(--sage);   }
+.ps-flame  { background: var(--flame-bg);  color: var(--flame);  }
+.ps-rose   { background: var(--rose-bg);   color: var(--rose);   }
+.ps-body {
+  flex: 1; background: var(--surface);
+  border: 1px solid var(--border); border-left: none;
+  padding: 11px 14px;
+}
+.ps-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.ps-desc  { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+/* ─────────────────────────────── SECTION DIVIDER ─────────────────────────────── */
+.section-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 36px 0 28px;
+}
+.section-divider span {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-weight: 600; color: var(--ink); white-space: nowrap;
+}
+.section-divider::before,
+.section-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border2);
+}
+
+/* ─────────────────────────────── VOCAB LIST INLINE ─────────────────────────────── */
+.inline-vocab {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;
+}
+.iv-tag {
+  font-size: 12.5px; font-family: 'JetBrains Mono', monospace;
+  padding: 4px 10px; border-radius: 6px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--ink2);
+}
+.iv-tag:hover { border-color: var(--gold-bd); color: var(--gold); }
+
+/* ─────────────────────────────── PEEL BOX ─────────────────────────────── */
+.peel-box {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; border-radius: 10px; overflow: hidden;
+  margin-bottom: 28px;
+  border: 1px solid var(--border2);
+}
+.peel-cell {
+  padding: 16px; text-align: center;
+  background: var(--surface);
+}
+.pc-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 6px;
+}
+.pc-word { font-size: 12px; font-weight: 600; color: var(--ink2); margin-bottom: 4px; }
+.pc-desc { font-size: 11.5px; color: var(--ink3); line-height: 1.4; }
+.pc-p { .pc-letter { color: var(--sky);    } }
+.pc-e1{ .pc-letter { color: var(--sage);   } }
+.pc-e2{ .pc-letter { color: var(--flame);  } }
+.pc-l { .pc-letter { color: var(--rose);   } }
+
+/* ─────────────────────────────── RESPONSIVE ─────────────────────────────── */
+@media(max-width:860px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .content{padding:28px 20px 60px}
+  .rule-grid,.vocab-grid{grid-template-columns:1fr}
+  .peel-box{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ TOP BAR ═══════════ -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <h1>IELTS Writing</h1>
+    <span>Complete Guide</span>
+  </div>
+  <div class="task-switcher">
+    <button class="tsw-btn on"  onclick="switchTask('t1',this)">Task 1 — Describe</button>
+    <button class="tsw-btn"     onclick="switchTask('t2',this)">Task 2 — Essay</button>
+  </div>
+  <div class="topbar-right">
+    <span class="band-pill">Band 8+ Target</span>
+  </div>
+</header>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<nav class="sidebar" id="sidebar"></nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="main">
+<div class="content">
+
+<!-- ████████████████████  TASK 1  ████████████████████ -->
+<div class="task-panel on" id="t1">
+
+<div class="hero">
+  <p class="hero-eyebrow">Writing Task 1</p>
+  <h2 class="hero-title">Describe, Compare<br><em style="font-style:italic;font-weight:300">and Summarise</em></h2>
+  <p class="hero-desc">Summarise visual data — graphs, charts, tables, diagrams or maps — in at least 150 words in 20 minutes. Every section below includes the rules, a fill-in template, and a complete Band 8 model answer.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n">150+</div><div class="hstat-l">Min words</div></div>
+    <div class="hstat"><div class="hstat-n">20</div><div class="hstat-l">Min allocated</div></div>
+    <div class="hstat"><div class="hstat-n">4</div><div class="hstat-l">Paragraphs</div></div>
+    <div class="hstat"><div class="hstat-n">25%</div><div class="hstat-l">Each criterion</div></div>
+  </div>
+</div>
+
+<div class="callout callout-rose">
+  <span class="callout-icon">🚫</span>
+  <div class="callout-text">
+    <strong>The #1 Band Killer — Missing Overview</strong>
+    <p>Without a clear overview paragraph that captures the main trend(s) with <em>no numbers</em>, you cannot score above Band 5 for Task Achievement. It must always be Paragraph 2.</p>
+  </div>
+</div>
+
+<!-- ─── LINE GRAPH ─── -->
+<div class="chapter" id="t1-line">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-sky">📈</div>
+    <div class="chapter-hd-text">
+      <h2>Line Graph</h2>
+      <p>Trends over time · Compare multiple categories · Pick peaks, troughs &amp; crossovers</p>
+    </div>
+  </div>
+
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rc-title rc-sky">Task Achievement</div><ul>
+      <li>Include a data-free overview — state direction, ranking, key exception</li>
+      <li>Select only the most significant data points (start, end, peak, crossover)</li>
+      <li>Compare categories in the same sentence wherever possible</li>
+      <li>Always reference the correct units (%, millions, km² etc.)</li>
+    </ul></div>
+    <div class="rule-card"><div class="rc-title rc-sage">Grammar &amp; Vocabulary</div><ul>
+      <li>Past tense for all historical data</li>
+      <li>Vary trend verbs: rose → climbed → surged → soared</li>
+      <li>Use relative clauses: "a figure <em>which</em> climbed steadily to…"</li>
+      <li>Collocations: <em>steady increase</em> · <em>sharp decline</em> · <em>marginal rise</em></li>
+    </ul></div>
+  </div>
+
+  <div class="vocab-grid">
+    <div class="vocab-card"><div class="vc-title rc-sky">Upward verbs</div>
+      <div class="vocab-row"><span class="vr-word">rose</span><span class="vr-def">general upward movement</span></div>
+      <div class="vocab-row"><span class="vr-word">climbed</span><span class="vr-def">gradual, steady increase</span></div>
+      <div class="vocab-row"><span class="vr-word">surged</span><span class="vr-def">sudden dramatic increase</span></div>
+      <div class="vocab-row"><span class="vr-word">soared</span><span class="vr-def">rapid rise to high level</span></div>
+    </div>
+    <div class="vocab-card"><div class="vc-title rc-rose">Downward verbs</div>
+      <div class="vocab-row"><span class="vr-word">fell</span><span class="vr-def">general downward movement</span></div>
+      <div class="vocab-row"><span class="vr-word">declined</span><span class="vr-def">gradual decrease over time</span></div>
+      <div class="vocab-row"><span class="vr-word">plummeted</span><span class="vr-def">sudden dramatic fall</span></div>
+      <div class="vocab-row"><span class="vr-word">dipped</span><span class="vr-def">small or temporary decrease</span></div>
+    </div>
+    <div class="vocab-card"><div class="vc-title rc-flame">Stability</div>
+      <div class="vocab-row"><span class="vr-word">plateaued</span><span class="vr-def">stayed flat after rising</span></div>
+      <div class="vocab-row"><span class="vr-word">levelled off</span><span class="vr-def">stopped rising or falling</span></div>
+      <div class="vocab-row"><span class="vr-word">fluctuated</span><span class="vr-def">rose and fell irregularly</span></div>
+      <div class="vocab-row"><span class="vr-word">remained stable</span><span class="vr-def">no significant change</span></div>
+    </div>
+    <div class="vocab-card"><div class="vc-title rc-violet">Degree adverbs</div>
+      <div class="vocab-row"><span class="vr-word">dramatically</span><span class="vr-def">very large change</span></div>
+      <div class="vocab-row"><span class="vr-word">considerably</span><span class="vr-def">noticeably large</span></div>
+      <div class="vocab-row"><span class="vr-word">marginally</span><span class="vr-def">very small change</span></div>
+      <div class="vocab-row"><span class="vr-word">steadily</span><span class="vr-def">consistent regular change</span></div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'lg-tpl','lg-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'lg-ans','lg-tpl')">Model Answer</button>
+  </div>
+  <div id="lg-tpl" class="tab-panel on">
+    <div class="tpl-wrap">
+      <div class="tpl-hd"><span class="tpl-hd-left">Paragraph template — line graph</span><span class="tpl-hd-pill">Replace gold boxes with your data</span></div>
+      <div class="tpl-body">
+        <div class="tpl-para"><span class="tpl-label tl-sky">P1 · Intro</span>
+          <div class="tpl-text">The line graph <span class="ph">depicts / illustrates / compares</span> <span class="ph">WHAT IS SHOWN</span> in <span class="ph">COUNTRY / REGION</span> between <span class="ph">START YEAR</span> and <span class="ph">END YEAR</span>.</div></div>
+        <div class="tpl-para"><span class="tpl-label tl-sage">P2 · Overview — NO numbers</span>
+          <div class="tpl-text">Overall, <span class="ph">HIGHEST CATEGORY</span> consistently recorded the highest figures throughout the period, while <span class="ph">LOWEST CATEGORY</span> remained at the bottom. It is also evident that <span class="ph">KEY OVERALL TREND — e.g. all categories rose / the gap narrowed</span>.</div></div>
+        <div class="tpl-para"><span class="tpl-label tl-flame">P3 · Body 1</span>
+          <div class="tpl-text">In <span class="ph">START YEAR</span>, <span class="ph">CATEGORY A</span> stood at <span class="ph">VALUE + UNIT</span>, before <span class="ph">rising sharply / climbing steadily</span> to reach <span class="ph">PEAK VALUE</span> by <span class="ph">YEAR</span>. <span class="ph">CATEGORY B</span>, meanwhile, followed a broadly similar trajectory, rising from <span class="ph">VALUE</span> to <span class="ph">VALUE</span>, though it consistently lagged behind by approximately <span class="ph">GAP VALUE</span>.</div></div>
+        <div class="tpl-para"><span class="tpl-label tl-rose">P4 · Body 2</span>
+          <div class="tpl-text">In contrast, <span class="ph">CATEGORY C</span> began the period at just <span class="ph">VALUE</span> — considerably lower than its counterparts. Nevertheless, it underwent the steepest growth, surging to <span class="ph">VALUE</span> by <span class="ph">END YEAR</span>. Despite this remarkable increase, <span class="ph">CATEGORY C</span> had not yet reached the levels recorded by <span class="ph">CATEGORY A / B</span>.</div></div>
+      </div>
+    </div>
+  </div>
+  <div id="lg-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd">
+        <div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div>
+        <div class="answer-chips"><span class="achip ac-gold">Band 8.0</span><span class="achip ac-sky">181 words</span></div>
+      </div>
+      <div class="question-strip">
+        <div class="qs-label">Question</div>
+        <div class="qs-text">The line graph shows the percentage of households with internet access in South Korea, Australia, and Brazil between 2000 and 2020. Summarise the information, selecting and reporting the main features and making comparisons where relevant.</div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-title">Internet access — % of households (2000–2020)</div>
+        <div class="chart-legend">
+          <div class="cl-item"><div class="cl-dot" style="background:#6CA0E8"></div>South Korea</div>
+          <div class="cl-item"><div class="cl-dot" style="background:#52C99A;"></div>Australia</div>
+          <div class="cl-item"><div class="cl-dot" style="background:#E8824C;"></div>Brazil</div>
+        </div>
+        <div style="position:relative;height:200px"><canvas id="lineChart"></canvas></div>
+      </div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">The line graph <span class="hl-gold">depicts</span> the proportion of households with internet access in three countries — South Korea, Australia, and Brazil — over a twenty-year period from 2000 to 2020.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">Overall, all three countries experienced a <span class="hl-gold">marked rise</span> in internet penetration, with South Korea <span class="hl-sky">consistently</span> recording the highest figures. Notably, Brazil registered the most dramatic growth in relative terms, despite starting from a considerably lower base.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">In 2000, South Korea already led with approximately 49% of households online, a figure which <span class="hl-sky">climbed steadily</span> to reach 97% by 2020. Australia followed a broadly similar upward trajectory, rising from 34% to 86% over the same period. Although the gap between the two nations <span class="hl-gold">narrowed considerably</span> towards the end, South Korea retained its lead throughout.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">In contrast, Brazil began the period with just 5% connected — significantly lower than both counterparts. <span class="hl-sage">Nevertheless</span>, it underwent the steepest increase, surging to 74% by 2020. Despite this remarkable growth, Brazil had not yet reached the levels recorded by South Korea and Australia at the close of the period.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── BAR CHART ─── -->
+<div class="chapter" id="t1-bar">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-sage">📊</div>
+    <div class="chapter-hd-text"><h2>Bar Chart</h2><p>Compare values across categories · Single or grouped bars</p></div>
+  </div>
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rc-title rc-sage">Key Rules</div><ul>
+      <li>Group categories logically: highest → lowest, or by similar performance</li>
+      <li>For grouped bars: compare the two years within the same category</li>
+      <li>Quote extreme values (highest, lowest) with exact figures</li>
+      <li>Use "respectively" to list 3+ values in one clean sentence</li>
+    </ul></div>
+    <div class="rule-card"><div class="rc-title rc-rose">Common Mistakes</div><ul>
+      <li>Describing every bar individually — mechanical, loses marks</li>
+      <li>Writing "the bar of X" → write "the figure for X"</li>
+      <li>Using "more higher" → use "higher" or "far higher"</li>
+      <li>No comparison — listing data without linking categories</li>
+    </ul></div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'bar-tpl','bar-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'bar-ans','bar-tpl')">Model Answer</button>
+  </div>
+  <div id="bar-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Bar chart template</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1</span><div class="tpl-text">The bar chart compares <span class="ph">WHAT IS SHOWN</span> across <span class="ph">NUMBER</span> <span class="ph">countries / categories</span> in <span class="ph">YEAR</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 Overview</span><div class="tpl-text">Overall, <span class="ph">HIGHEST CATEGORY</span> recorded by far the highest figures, while <span class="ph">LOWEST CATEGORY</span> had the smallest values. A clear <span class="ph">disparity / similarity</span> was evident between <span class="ph">GROUP A</span> and <span class="ph">GROUP B</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 Body 1</span><div class="tpl-text"><span class="ph">CATEGORY A</span> recorded the highest figure at <span class="ph">VALUE</span>, approximately <span class="ph">X times</span> greater than <span class="ph">CATEGORY B</span> at <span class="ph">VALUE</span>. <span class="ph">CATEGORY C</span> and <span class="ph">CATEGORY D</span> occupied the middle ground at <span class="ph">VALUE</span> and <span class="ph">VALUE</span> respectively.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 Body 2</span><div class="tpl-text">At the other end of the scale, <span class="ph">CATEGORY E</span> had the lowest figure at only <span class="ph">VALUE</span>. Notably, <span class="ph">ANOMALY CATEGORY</span> <span class="ph">bucked the trend / showed an unexpectedly high figure</span>, contrasting sharply with the pattern seen elsewhere.</div></div>
+    </div></div>
+  </div>
+  <div id="bar-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.0</span><span class="achip ac-sky">168 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">The bar chart shows average daily time spent on social media (minutes) by people in five countries in 2022.</div></div>
+      <div class="chart-area">
+        <div class="chart-title">Average daily social media usage by country (minutes, 2022)</div>
+        <div style="position:relative;height:200px"><canvas id="barChart"></canvas></div>
+      </div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">The bar chart <span class="hl-gold">illustrates</span> the average daily time people spent on social media across five countries — Brazil, India, the USA, the UK, and Japan — in 2022.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">Overall, <span class="hl-gold">Brazil led by a considerable margin</span> while Japan recorded the lowest usage. It is also notable that usage varied substantially, with a difference of over 170 minutes between the extremes.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">Brazil dominated with 225 minutes per day — <span class="hl-sky">roughly twice</span> the figures for the USA (116 min) and the UK (105 min), which recorded broadly similar values. India occupied second place at 152 minutes.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">At the lower end of the scale, Japan recorded just 51 minutes daily — <span class="hl-sage">considerably below</span> all other nations and more than four times lower than Brazil, suggesting notable cultural differences in social media behaviour.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PIE CHART ─── -->
+<div class="chapter" id="t1-pie">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-flame">🥧</div>
+    <div class="chapter-hd-text"><h2>Pie Chart</h2><p>Proportions &amp; percentages · Always state "percentage points" for changes</p></div>
+  </div>
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rc-title rc-flame">Key Rules</div><ul>
+      <li>Use: <em>constituted / accounted for / made up / represented</em> — not just "was"</li>
+      <li>Compare two pies directly: "increased from X% to Y%"</li>
+      <li>State percentage point changes: "a rise of 12 percentage points"</li>
+      <li>Focus on the largest, smallest, and most-changed segments</li>
+    </ul></div>
+    <div class="rule-card"><div class="rc-title rc-rose">Common Mistakes</div><ul>
+      <li>"Increased by 12%" when you mean 12 percentage <em>points</em></li>
+      <li>Listing all segments without comparing them</li>
+      <li>Ignoring small segments entirely — mention them briefly</li>
+      <li>Forgetting the overview paragraph</li>
+    </ul></div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'pie-tpl','pie-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'pie-ans','pie-tpl')">Model Answer</button>
+  </div>
+  <div id="pie-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Pie chart template (two pies)</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1</span><div class="tpl-text">The two pie charts illustrate the distribution of <span class="ph">WHAT</span> in <span class="ph">PLACE</span> in <span class="ph">YEAR 1</span> and <span class="ph">YEAR 2</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 Overview</span><div class="tpl-text">Overall, <span class="ph">LARGEST CATEGORY</span> accounted for the greatest share in both years, while <span class="ph">SMALLEST CATEGORY</span> represented the smallest proportion. The most striking change was a significant <span class="ph">rise / fall</span> in <span class="ph">MOST CHANGED CATEGORY</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 Body 1</span><div class="tpl-text">In <span class="ph">YEAR 1</span>, <span class="ph">CATEGORY A</span> constituted the dominant segment at <span class="ph">%</span>. By <span class="ph">YEAR 2</span>, this share had <span class="ph">risen / fallen</span> to <span class="ph">%</span>. Similarly, <span class="ph">CATEGORY B</span> saw its proportion <span class="ph">grow / shrink</span> from <span class="ph">%</span> to <span class="ph">%</span> — a change of <span class="ph">X</span> percentage points.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 Body 2</span><div class="tpl-text">In contrast, <span class="ph">CATEGORY C</span> remained relatively stable at approximately <span class="ph">%</span> in both years. <span class="ph">CATEGORY D</span>, however, underwent the most dramatic shift, <span class="ph">more than doubling / halving</span> from <span class="ph">%</span> to <span class="ph">%</span>.</div></div>
+    </div></div>
+  </div>
+  <div id="pie-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.0</span><span class="achip ac-sky">162 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">The pie charts show the proportion of energy produced from different sources in the UK in 1990 and 2020.</div></div>
+      <div class="chart-area">
+        <div class="chart-title">UK energy sources — 1990 vs 2020</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;height:190px">
+          <div style="position:relative"><canvas id="pieChart1"></canvas></div>
+          <div style="position:relative"><canvas id="pieChart2"></canvas></div>
+        </div>
+      </div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">The two pie charts <span class="hl-gold">illustrate</span> the share of energy generated from four sources in the United Kingdom in 1990 and 2020.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">Overall, coal was the dominant source in 1990 but declined dramatically by 2020, when renewables <span class="hl-gold">emerged as the leading contributor</span>. Nuclear energy remained a stable component throughout.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">In 1990, coal <span class="hl-sky">constituted</span> the largest share at 52%, followed by nuclear at 26%. By 2020, coal's proportion had plummeted to just 5% — a fall of 47 percentage points — while renewables surged from 2% to 41%.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">Natural gas rose from 11% to 31% over the period. Nuclear <span class="hl-sage">remained relatively stable</span>, declining only marginally from 26% to 23%, making it the most consistent energy source across the three decades.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TABLE ─── -->
+<div class="chapter" id="t1-table">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-violet">📋</div>
+    <div class="chapter-hd-text"><h2>Table</h2><p>Multiple categories &amp; values · Select and group — never describe every cell</p></div>
+  </div>
+  <div class="callout callout-sky"><span class="callout-icon">💡</span><div class="callout-text"><strong>Key Strategy</strong><p>Identify 2–3 columns with interesting patterns. Report only the highest, lowest, and most notable values. Group similar rows together to avoid sounding like a list.</p></div></div>
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rc-title rc-violet">Table Rules</div><ul>
+      <li>Group rows by similar performance — never go row by row</li>
+      <li>Use "With regard to / In terms of / Turning to" to introduce new columns</li>
+      <li>Point out any anomaly (a category that ranks unexpectedly in one column)</li>
+      <li>Use "respectively" to handle 3+ values in one sentence</li>
+    </ul></div>
+    <div class="rule-card"><div class="rc-title rc-rose">Common Mistakes</div><ul>
+      <li>Listing every value — mechanical and scores low</li>
+      <li>No comparisons between rows or columns</li>
+      <li>Repeating "the table shows" more than once</li>
+      <li>Forgetting the overview paragraph</li>
+    </ul></div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'tbl-tpl','tbl-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'tbl-ans','tbl-tpl')">Model Answer</button>
+  </div>
+  <div id="tbl-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Table template</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1</span><div class="tpl-text">The table presents data on <span class="ph">WHAT</span> for <span class="ph">NUMBER</span> <span class="ph">countries / groups</span> in <span class="ph">YEAR</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 Overview</span><div class="tpl-text">Overall, <span class="ph">CATEGORY A</span> recorded the highest values across most categories, whereas <span class="ph">CATEGORY E</span> consistently showed the lowest. Considerable variation was apparent, particularly in <span class="ph">COLUMN WITH BIGGEST RANGE</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 Body 1</span><div class="tpl-text">With regard to <span class="ph">COLUMN 1</span>, <span class="ph">CATEGORY A</span> led with <span class="ph">VALUE</span>, compared to just <span class="ph">VALUE</span> for <span class="ph">CATEGORY E</span> — a difference of <span class="ph">VALUE</span>. <span class="ph">CATEGORY B, C and D</span> fell between these extremes at <span class="ph">VALUE</span>, <span class="ph">VALUE</span> and <span class="ph">VALUE</span> respectively.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 Body 2</span><div class="tpl-text">Turning to <span class="ph">COLUMN 2</span>, differences were less pronounced, ranging from <span class="ph">LOW</span> to <span class="ph">HIGH</span>. Notably, <span class="ph">ANOMALY CATEGORY</span> performed <span class="ph">better / worse</span> here than in other columns, suggesting <span class="ph">BRIEF OBSERVATION</span>.</div></div>
+    </div></div>
+  </div>
+  <div id="tbl-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.0</span><span class="achip ac-sky">175 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">The table shows data on four countries (USA, Germany, Japan, Brazil) regarding average annual income ($), life expectancy (years), and literacy rate (%) in 2020.</div></div>
+      <div class="chart-area" style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead><tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+            <th style="padding:8px 12px;text-align:left;color:var(--ink3);font-size:11px;font-weight:600;text-transform:uppercase">Country</th>
+            <th style="padding:8px 12px;text-align:right;color:var(--ink3);font-size:11px;font-weight:600;text-transform:uppercase">Avg. Income ($)</th>
+            <th style="padding:8px 12px;text-align:right;color:var(--ink3);font-size:11px;font-weight:600;text-transform:uppercase">Life Expectancy</th>
+            <th style="padding:8px 12px;text-align:right;color:var(--ink3);font-size:11px;font-weight:600;text-transform:uppercase">Literacy Rate</th>
+          </tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05)"><td style="padding:8px 12px;color:var(--ink)">USA</td><td style="padding:8px 12px;text-align:right;color:var(--gold)">$63,000</td><td style="padding:8px 12px;text-align:right;color:var(--ink2)">79 yrs</td><td style="padding:8px 12px;text-align:right;color:var(--ink2)">99%</td></tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05)"><td style="padding:8px 12px;color:var(--ink)">Germany</td><td style="padding:8px 12px;text-align:right;color:var(--sky)">$48,200</td><td style="padding:8px 12px;text-align:right;color:var(--ink2)">81 yrs</td><td style="padding:8px 12px;text-align:right;color:var(--ink2)">99%</td></tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05)"><td style="padding:8px 12px;color:var(--ink)">Japan</td><td style="padding:8px 12px;text-align:right;color:var(--sage)">$31,500</td><td style="padding:8px 12px;text-align:right;color:var(--gold)">84 yrs</td><td style="padding:8px 12px;text-align:right;color:var(--ink2)">99%</td></tr>
+            <tr><td style="padding:8px 12px;color:var(--ink)">Brazil</td><td style="padding:8px 12px;text-align:right;color:var(--rose)">$8,700</td><td style="padding:8px 12px;text-align:right;color:var(--ink2)">76 yrs</td><td style="padding:8px 12px;text-align:right;color:var(--flame)">93%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">The table provides data on three development indicators — average income, life expectancy, and literacy rate — for four countries in 2020.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">Overall, the USA and Germany <span class="hl-gold">dominated across most categories</span>, recording the highest income figures. Brazil consistently showed the lowest values, though its literacy rate was closer to the other nations than its income data suggests.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">With regard to annual income, the USA led at $63,000 — <span class="hl-sky">roughly double</span> Germany ($48,200) and more than seven times higher than Brazil ($8,700). In terms of life expectancy, Japan topped the table at 84 years, followed by Germany (81), the USA (79), and Brazil (76).</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">Turning to literacy rates, the differences were far more modest, with all four countries recording above 93%. <span class="hl-sage">Notably</span>, Brazil achieved 93% despite its comparatively low income, suggesting that educational access has improved significantly relative to its economic development.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PROCESS ─── -->
+<div class="chapter" id="t1-process">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-gold">⚙️</div>
+    <div class="chapter-hd-text"><h2>Process Diagram</h2><p>How something is made or works · Passive voice throughout · No numbers</p></div>
+  </div>
+  <div class="callout callout-rose"><span class="callout-icon">🚫</span><div class="callout-text"><strong>Never use active voice.</strong><p>Do NOT write "workers heat the material". Always write "the material is heated". Process diagrams require passive voice throughout — using active voice is a major grammar penalty.</p></div></div>
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rc-title rc-gold">Process Rules</div><ul>
+      <li>Passive voice throughout: "is heated / is transferred / is produced"</li>
+      <li>Sequencing words: initially · then · subsequently · following this · finally</li>
+      <li>State number of stages and start/end points in the overview</li>
+      <li>State if the process is linear or cyclical in overview</li>
+    </ul></div>
+    <div class="rule-card"><div class="rc-title rc-sage">Essential Passive Verbs</div><ul>
+      <li>is collected / gathered / extracted</li>
+      <li>is heated / cooled / filtered / treated</li>
+      <li>is transported / transferred / delivered</li>
+      <li>is packaged / stored / distributed</li>
+    </ul></div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'prc-tpl','prc-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'prc-ans','prc-tpl')">Model Answer</button>
+  </div>
+  <div id="prc-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Process diagram template</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1</span><div class="tpl-text">The diagram outlines the <span class="ph">NUMBER</span> stages involved in <span class="ph">HOW SOMETHING IS MADE OR WORKS</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 Overview</span><div class="tpl-text">Overall, the process is <span class="ph">linear / cyclical</span> and consists of <span class="ph">NUMBER</span> distinct stages, commencing with <span class="ph">FIRST INPUT</span> and concluding with <span class="ph">FINAL OUTPUT</span>. <span class="ph">Some stages require human intervention / The entire process is automated</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 Body 1 (first half)</span><div class="tpl-text">Initially, <span class="ph">MATERIAL</span> is <span class="ph">COLLECTED / GATHERED</span> from <span class="ph">SOURCE</span>. It is then <span class="ph">PASSIVE VERB</span> and transferred to <span class="ph">LOCATION</span>, where it undergoes <span class="ph">PROCESS</span>. Following this, the <span class="ph">MATERIAL</span> is <span class="ph">PASSIVE VERB</span>, resulting in <span class="ph">OUTPUT</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 Body 2 (second half)</span><div class="tpl-text">Subsequently, the <span class="ph">PRODUCT</span> is <span class="ph">PASSIVE VERB</span> and subjected to <span class="ph">PROCESS</span>. Once <span class="ph">CONDITION</span>, it is <span class="ph">PASSIVE VERB</span> into <span class="ph">NEXT STAGE</span>. The process concludes with <span class="ph">FINAL STEP</span>, producing the finished <span class="ph">OUTPUT</span>.</div></div>
+    </div></div>
+  </div>
+  <div id="prc-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.0</span><span class="achip ac-sky">164 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">The diagram illustrates the process of producing electricity from wind energy. Summarise the information by selecting and reporting the main features.</div></div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">The diagram <span class="hl-gold">outlines</span> the seven stages involved in generating electricity from wind energy, from the initial movement of wind to the final distribution of power to consumers.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">Overall, the process is <span class="hl-gold">linear in nature</span> and involves both natural and mechanical stages. It commences with wind movement and culminates in the delivery of electricity to homes and businesses via a national power grid.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">The process begins when wind causes the turbine blades to rotate. The rotational energy <span class="hl-sky">is transferred</span> via a shaft to a gearbox, where it is converted into high-speed rotation. This movement is then transmitted to a generator, where mechanical energy <span class="hl-sky">is transformed</span> into electrical energy.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">The electricity produced <span class="hl-sage">is subsequently passed through</span> a transformer, increasing its voltage for efficient long-distance transmission. The high-voltage current is then carried along power lines to a substation, where it is stepped down to a safe level before being distributed to residential and commercial properties.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAP ─── -->
+<div class="chapter" id="t1-map">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-rose">🗺️</div>
+    <div class="chapter-hd-text"><h2>Map</h2><p>Before &amp; after changes · Location language is essential · Always mention what stayed the same</p></div>
+  </div>
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rc-title rc-rose">Map Rules</div><ul>
+      <li>Passive voice for all changes: "was demolished / was replaced / was constructed"</li>
+      <li>Use location language: to the north · adjacent to · in the centre · opposite</li>
+      <li>Organise by area: north first, then south — OR changes first, then what stayed</li>
+      <li>Always mention what remained unchanged</li>
+    </ul></div>
+    <div class="rule-card"><div class="rc-title rc-violet">Essential Map Verbs</div><ul>
+      <li>was demolished → was replaced by</li>
+      <li>was constructed / was built / was introduced</li>
+      <li>was converted into / was transformed into</li>
+      <li>was extended / was widened / was rerouted</li>
+      <li>remained unchanged / was retained</li>
+    </ul></div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'map-tpl','map-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'map-ans','map-tpl')">Model Answer</button>
+  </div>
+  <div id="map-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Map template</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1</span><div class="tpl-text">The maps depict the layout of <span class="ph">PLACE</span> in <span class="ph">YEAR 1</span> and <span class="ph">YEAR 2</span>, highlighting the significant changes that took place over this period.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 Overview</span><div class="tpl-text">Overall, <span class="ph">PLACE</span> underwent substantial development between <span class="ph">YEAR 1</span> and <span class="ph">YEAR 2</span>. The most striking changes included the <span class="ph">construction / demolition</span> of <span class="ph">KEY FEATURES</span>, while <span class="ph">STABLE FEATURE</span> remained largely unaltered.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 Body 1</span><div class="tpl-text">In <span class="ph">YEAR 1</span>, the <span class="ph">northern</span> section featured <span class="ph">ORIGINAL FEATURE</span>. By <span class="ph">YEAR 2</span>, this had been <span class="ph">demolished and replaced</span> by <span class="ph">NEW FEATURE</span>. To the <span class="ph">south / east</span>, a new <span class="ph">BUILDING / ROAD</span> was constructed where <span class="ph">ORIGINAL FEATURE</span> had previously stood.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 Body 2</span><div class="tpl-text">The <span class="ph">central</span> area also saw notable changes. The <span class="ph">ORIGINAL FEATURE</span> was <span class="ph">removed / relocated</span> and replaced by <span class="ph">NEW FEATURE</span>. By contrast, <span class="ph">STABLE FEATURE 1</span> and <span class="ph">STABLE FEATURE 2</span> remained in their original positions throughout.</div></div>
+    </div></div>
+  </div>
+  <div id="map-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.0</span><span class="achip ac-sky">171 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">The maps below show the town of Norbiton in 1975 and today. Summarise the information by selecting and reporting the main features, and making comparisons where relevant.</div></div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">The maps <span class="hl-gold">illustrate</span> the development of the town of Norbiton between 1975 and the present day, revealing the considerable transformation that has taken place over this period.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">Overall, Norbiton underwent <span class="hl-gold">extensive urban development</span>, with farmland to the east replaced by a range of residential and commercial facilities. The road network was also significantly expanded, while the town centre retained its original layout.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">In 1975, the eastern side consisted largely of farmland. By the present day, this area <span class="hl-sky">had been transformed</span> into a residential zone, with housing estates constructed to the north-east. A medical centre was also built adjacent to the new housing, and a school was introduced to the south-east.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">In the town centre, the main road <span class="hl-sage">was extended</span> southward to connect with the new residential areas, and a roundabout was constructed at its junction. The shops and park at the western end <span class="hl-gold">remained unchanged</span>, as did the church in the central area.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /t1 -->
+
+
+<!-- ████████████████████  TASK 2  ████████████████████ -->
+<div class="task-panel" id="t2">
+
+<div class="hero">
+  <p class="hero-eyebrow">Writing Task 2</p>
+  <h2 class="hero-title">Academic Essay<br><em style="font-style:italic;font-weight:300">Writing</em></h2>
+  <p class="hero-desc">Write an essay of at least 250 words in 40 minutes. Task 2 carries more weight than Task 1. You must present a clear, coherent, and well-supported argument across 4 paragraphs.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n">250+</div><div class="hstat-l">Min words</div></div>
+    <div class="hstat"><div class="hstat-n">40</div><div class="hstat-l">Min allocated</div></div>
+    <div class="hstat"><div class="hstat-n">4</div><div class="hstat-l">Paragraphs</div></div>
+    <div class="hstat"><div class="hstat-n">2×</div><div class="hstat-l">Weight vs Task 1</div></div>
+  </div>
+</div>
+
+<div class="callout callout-gold">
+  <span class="callout-icon">🎯</span>
+  <div class="callout-text">
+    <strong>The PEEL Method — every body paragraph, every time</strong>
+    <p><strong>P</strong>oint → <strong>E</strong>xplain → <strong>E</strong>xample → <strong>L</strong>ink. Missing the Example or the Link sentence is the most common reason essays drop from Band 7 to Band 6.</p>
+  </div>
+</div>
+
+<div class="peel-box">
+  <div class="peel-cell" style="border-right:1px solid var(--border)">
+    <div class="pc-letter" style="color:var(--sky)">P</div>
+    <div class="pc-word">Point</div>
+    <div class="pc-desc">State your main argument clearly in 1 sentence</div>
+  </div>
+  <div class="peel-cell" style="border-right:1px solid var(--border)">
+    <div class="pc-letter" style="color:var(--sage)">E</div>
+    <div class="pc-word">Explain</div>
+    <div class="pc-desc">Develop the idea in 1–2 sentences — why and how</div>
+  </div>
+  <div class="peel-cell" style="border-right:1px solid var(--border)">
+    <div class="pc-letter" style="color:var(--flame)">E</div>
+    <div class="pc-word">Example</div>
+    <div class="pc-desc">Give a real-world example, statistic or case study</div>
+  </div>
+  <div class="peel-cell">
+    <div class="pc-letter" style="color:var(--rose)">L</div>
+    <div class="pc-word">Link</div>
+    <div class="pc-desc">Connect back to your main argument</div>
+  </div>
+</div>
+
+<!-- ─── OPINION ─── -->
+<div class="chapter" id="t2-opinion">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-sky">💬</div>
+    <div class="chapter-hd-text"><h2>Opinion / Agree or Disagree</h2><p>"To what extent do you agree or disagree?" · State your position clearly in P1</p></div>
+  </div>
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rc-title rc-sky">Task Response Rules</div><ul>
+      <li>State your position CLEARLY in P1 — "I firmly believe / I would argue"</li>
+      <li>Every body paragraph must directly support your stated position</li>
+      <li>Use "Admittedly… however…" in Body 2 to show critical thinking</li>
+      <li>End with a forward-looking recommendation, not just a summary</li>
+    </ul></div>
+    <div class="rule-card"><div class="rc-title rc-rose">Common Mistakes</div><ul>
+      <li>Saying "it depends" — examiners penalise vague, fence-sitting answers</li>
+      <li>Body paragraphs that don't link back to your position</li>
+      <li>Starting every paragraph with "Firstly / Secondly / Thirdly"</li>
+      <li>Missing the concession-refutation move in Body 2</li>
+    </ul></div>
+  </div>
+  <div class="ctable-wrap">
+    <table class="ctable">
+      <tr><th>Band</th><th>Introduction</th><th>Body paragraphs</th><th>Conclusion</th></tr>
+      <tr><td>5–6</td><td class="bad">"I agree with this."</td><td class="bad">Point made, no example or link</td><td class="bad">"In conclusion, I agree."</td></tr>
+      <tr><td>7</td><td>Opinion stated with reason</td><td>Point + Explain + Example but weak link</td><td>Opinion restated with main reason</td></tr>
+      <tr><td>8+</td><td class="good">Opinion + nuanced qualification</td><td class="good">Full PEEL + concession-refutation</td><td class="good">Restate + forward-looking statement</td></tr>
+    </table>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'op-tpl','op-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'op-ans','op-tpl')">Model Answer</button>
+  </div>
+  <div id="op-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Opinion essay template</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1 · Introduction</span><div class="tpl-text">In recent years, <span class="ph">TOPIC</span> has become a subject of considerable debate. While some argue that <span class="ph">OPPOSING VIEW</span>, I firmly believe that <span class="ph">YOUR POSITION</span>. This essay will outline the key reasons for this view.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 · Body 1 — strongest reason</span><div class="tpl-text">The most compelling reason to support this view is that <span class="ph">MAIN REASON 1</span>. <span class="ph">ELABORATE</span>. This is clearly illustrated by <span class="ph">SPECIFIC EXAMPLE — country / study / real-world case</span>, where <span class="ph">WHAT THE EXAMPLE SHOWS</span>. This strongly suggests that <span class="ph">LINK BACK TO ARGUMENT</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 · Body 2 — reason + concede + refute</span><div class="tpl-text">Furthermore, <span class="ph">SECOND REASON</span>. <span class="ph">ELABORATE + EXAMPLE</span>. This demonstrates that <span class="ph">LINK</span>. Admittedly, <span class="ph">CONCEDE OPPOSING VIEW</span>; however, <span class="ph">REFUTE — explain why this does not outweigh your argument</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 · Conclusion</span><div class="tpl-text">In conclusion, I reiterate my view that <span class="ph">RESTATE POSITION IN DIFFERENT WORDS</span>. While <span class="ph">COUNTERARGUMENT IN ONE CLAUSE</span>, the evidence strongly suggests that <span class="ph">YOUR MAIN REASON</span>. <span class="ph">Governments / Individuals</span> would therefore be well-advised to <span class="ph">FORWARD-LOOKING RECOMMENDATION</span>.</div></div>
+    </div></div>
+  </div>
+  <div id="op-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.5</span><span class="achip ac-sky">276 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">Some people believe that university education should be free for all students, funded entirely by the government. To what extent do you agree or disagree?</div></div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">In recent decades, the question of whether governments should bear the full cost of university education has attracted widespread debate. While I acknowledge that funding models must consider economic realities, I <span class="hl-gold">firmly believe</span> that making higher education free would yield significant long-term social and economic benefits.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">The most compelling argument is that free university education <span class="hl-sky">eliminates financial barriers</span> that prevent talented individuals from disadvantaged backgrounds from accessing higher learning. When tuition fees are high, bright students from low-income families are often deterred from pursuing degrees regardless of academic potential. Germany's decision to abolish university fees in 2014 demonstrates this: enrolment rates rose significantly among working-class families, confirming that cost is a genuine deterrent to participation.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">Furthermore, a highly educated workforce <span class="hl-gold">generates substantial economic returns</span> that offset the government's initial investment. Countries with higher graduation rates consistently report greater innovation, productivity, and tax revenues, creating a self-sustaining cycle of prosperity. Admittedly, funding free higher education places enormous strain on public budgets and may divert resources from primary schooling; however, the long-term economic uplift generated by a well-educated population arguably justifies this prioritisation.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">In conclusion, I maintain that free university education is a sound investment. While the financial burden on the state is undeniable, the evidence suggests that the social equity and economic productivity gains <span class="hl-sage">far outweigh the costs</span>. Governments should therefore explore progressive taxation models to make this vision a sustainable reality.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── DISCUSSION ─── -->
+<div class="chapter" id="t2-discuss">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-sage">⚖️</div>
+    <div class="chapter-hd-text"><h2>Discussion Essay</h2><p>"Discuss both views and give your own opinion" · Present both sides fairly — opinion is required</p></div>
+  </div>
+  <div class="callout callout-rose"><span class="callout-icon">⚠️</span><div class="callout-text"><strong>Critical Rule — Opinion is mandatory.</strong><p>Your personal opinion MUST appear clearly — usually in P1 and always in P4. Presenting both sides without a verdict is heavily penalised for Task Response.</p></div></div>
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rc-title rc-sage">Key Rules</div><ul>
+      <li>Present BOTH sides fairly — even the one you disagree with</li>
+      <li>Use "those who argue / proponents of this view" in body — not "I"</li>
+      <li>Save your personal opinion for P1 (hint) and P4 (clear verdict)</li>
+      <li>The view you agree with usually goes in P3 for recency effect</li>
+    </ul></div>
+    <div class="rule-card"><div class="rc-title rc-sky">Useful Phrases</div><ul>
+      <li>"Those who argue that X often point out that…"</li>
+      <li>"Proponents of this view further contend that…"</li>
+      <li>"On the other hand, advocates of Y believe…"</li>
+      <li>"Ultimately, the weight of evidence favours…"</li>
+    </ul></div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'dis-tpl','dis-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'dis-ans','dis-tpl')">Model Answer</button>
+  </div>
+  <div id="dis-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Discussion essay template</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1</span><div class="tpl-text">People hold differing views regarding <span class="ph">TOPIC</span>. While some believe that <span class="ph">VIEW 1</span>, others contend that <span class="ph">VIEW 2</span>. Although both perspectives have merit, I am inclined to agree more strongly with <span class="ph">VIEW YOU SUPPORT</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 · View 1 (argue fairly)</span><div class="tpl-text">Those who argue that <span class="ph">VIEW 1</span> often point out that <span class="ph">REASON</span>. <span class="ph">ELABORATE + EXAMPLE</span>. This demonstrates that <span class="ph">LINK</span>. Supporters further argue that <span class="ph">SECONDARY REASON</span>, making it a position that deserves serious consideration.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 · View 2 (view you support)</span><div class="tpl-text">On the other hand, proponents of <span class="ph">VIEW 2</span> contend that <span class="ph">REASON</span>. <span class="ph">ELABORATE + EXAMPLE</span>. Advocates also highlight <span class="ph">SECONDARY REASON</span>, which arguably carries greater weight in today's <span class="ph">society / economy</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 · Conclusion + YOUR opinion</span><div class="tpl-text">In conclusion, while <span class="ph">VIEW 1 BRIEFLY</span>, I maintain that <span class="ph">VIEW 2 RESTATED</span> is the more persuasive argument. Ultimately, <span class="ph">YOUR CORE REASON</span>, and it is for this reason that I side with those who <span class="ph">SUPPORT VIEW 2</span>.</div></div>
+    </div></div>
+  </div>
+  <div id="dis-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.5</span><span class="achip ac-sky">283 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">Some think children should begin a foreign language at primary school. Others believe it is better to start at secondary school. Discuss both views and give your own opinion.</div></div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">There is ongoing debate about <span class="hl-gold">the optimal age</span> at which children should begin studying a foreign language. While some argue that secondary school provides the ideal foundation, I believe that introducing language learning at primary school offers far greater long-term benefits.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">Those who advocate for secondary-school instruction often point out that older students possess stronger analytical awareness, enabling them to understand grammar rules more efficiently. They also argue that <span class="hl-sky">younger children's limited concentration spans</span> make structured language learning ineffective. Research does suggest secondary-level learners can achieve comparable grammar scores in shorter timeframes.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">On the other hand, proponents of early learning contend that young children possess <span class="hl-gold">remarkable linguistic plasticity</span> — the brain's natural capacity to absorb language — which diminishes after puberty. Studies of bilingual children who began before age seven consistently demonstrate near-native pronunciation and fluency, outcomes that are rare among those who begin in adolescence. Furthermore, early exposure fosters cultural curiosity that enriches a child's entire educational journey.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">In conclusion, while secondary instruction may yield faster short-term grammar gains, I maintain that the neurological and attitudinal advantages of early language learning are <span class="hl-sage">far more valuable</span> in the long run. Policymakers should therefore prioritise integrating foreign language programmes into primary curricula.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PROBLEM & SOLUTION ─── -->
+<div class="chapter" id="t2-problem">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-flame">🔧</div>
+    <div class="chapter-hd-text"><h2>Problem &amp; Solution Essay</h2><p>"What are the causes? What measures can be taken?" · Match each solution to a cause</p></div>
+  </div>
+  <div class="callout callout-sage"><span class="callout-icon">✅</span><div class="callout-text"><strong>The Golden Rule — Mirror Structure</strong><p>For every cause in P2, offer a direct, matching solution in P3. This logical mirror structure is exactly what examiners reward with high Coherence marks.</p></div></div>
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rc-title rc-flame">Key Rules</div><ul>
+      <li>P2: 2 causes with elaboration and example each</li>
+      <li>P3: 2 solutions that directly address P2's causes</li>
+      <li>Specify WHO should act: "governments should / schools must"</li>
+      <li>Avoid vague solutions like "people should be more aware"</li>
+    </ul></div>
+    <div class="rule-card"><div class="rc-title rc-gold">Useful Phrases</div><ul>
+      <li>"One of the primary causes of X is…"</li>
+      <li>"This is compounded by…"</li>
+      <li>"To address [CAUSE], [WHO] should…"</li>
+      <li>"Countries such as X have demonstrated that…"</li>
+    </ul></div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'pr-tpl','pr-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'pr-ans','pr-tpl')">Model Answer</button>
+  </div>
+  <div id="pr-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Problem &amp; solution template</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1</span><div class="tpl-text"><span class="ph">TOPIC</span> has emerged as one of the most pressing challenges facing <span class="ph">modern society / governments</span> today. This essay will examine the principal causes and propose practical solutions to address them.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 · Causes</span><div class="tpl-text">One of the primary causes of <span class="ph">PROBLEM</span> is <span class="ph">CAUSE 1</span>. <span class="ph">ELABORATE + EXAMPLE</span>. This is compounded by <span class="ph">CAUSE 2</span>, which <span class="ph">EXPLAIN</span>. Without intervention, <span class="ph">NEGATIVE CONSEQUENCE</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 · Solutions (mirror P2)</span><div class="tpl-text">To address <span class="ph">CAUSE 1</span>, <span class="ph">WHO</span> should <span class="ph">SOLUTION 1</span>. This would <span class="ph">POSITIVE OUTCOME</span>. With regard to <span class="ph">CAUSE 2</span>, a more effective approach would be to <span class="ph">SOLUTION 2</span>. <span class="ph">Countries / Cities</span> such as <span class="ph">EXAMPLE</span> have demonstrated that <span class="ph">RESULT</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 · Conclusion</span><div class="tpl-text">In conclusion, <span class="ph">PROBLEM</span> stems largely from <span class="ph">CAUSE 1 AND 2 BRIEFLY</span>. Nevertheless, through <span class="ph">SOLUTION 1</span> and <span class="ph">SOLUTION 2</span>, <span class="ph">WHO</span> can <span class="ph">POSITIVE OUTCOME</span>. Without such measures, the situation is likely to deteriorate further.</div></div>
+    </div></div>
+  </div>
+  <div id="pr-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.5</span><span class="achip ac-sky">289 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">In many cities around the world, traffic congestion is a serious problem. What are the main causes of this problem, and what measures could be taken to solve it?</div></div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">Traffic congestion has become one of the most <span class="hl-gold">acute urban challenges</span> of the modern era. This essay will examine its principal causes and propose targeted solutions.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">The primary cause is the <span class="hl-sky">over-reliance on private vehicles</span>. As cities expand and public transport fails to keep pace with population growth, residents increasingly depend on cars, flooding roads beyond capacity. This is compounded by inadequate urban planning, where residential and commercial zones are developed without sufficient attention to road infrastructure. Cities such as Jakarta and Lagos illustrate the consequences, with average commute times exceeding two hours daily.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">Addressing car dependency requires governments to invest in affordable, reliable public transport. Expanding metro networks and subsidising bus services would give commuters a genuine alternative to driving, as demonstrated by Singapore's MRT system, which has <span class="hl-gold">successfully reduced private car usage</span> to under 30% of all journeys. To tackle poor planning, authorities should adopt mixed-use zoning policies that place homes, workplaces, and amenities in closer proximity, reducing the need for long-distance travel.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">In conclusion, urban congestion is rooted in car dependency and inadequate planning. Through sustained investment in public transport and smarter land-use strategies, cities can <span class="hl-sage">meaningfully reduce congestion</span> and improve quality of life. Without such intervention, the economic and environmental costs will continue to escalate.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ADVANTAGES & DISADVANTAGES ─── -->
+<div class="chapter" id="t2-advdis">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-violet">📐</div>
+    <div class="chapter-hd-text"><h2>Advantages &amp; Disadvantages</h2><p>"Do advantages outweigh disadvantages?" · A clear verdict is required</p></div>
+  </div>
+  <div class="callout callout-rose"><span class="callout-icon">🚫</span><div class="callout-body"><strong>You MUST give a verdict.</strong><p>"Both sides have merit" is not an answer. If asked "do advantages outweigh disadvantages?" say YES or NO and justify it. Fence-sitting is penalised as Band 5 for Task Response.</p></div></div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'ad-tpl','ad-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'ad-ans','ad-tpl')">Model Answer</button>
+  </div>
+  <div id="ad-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Advantages &amp; disadvantages template</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1</span><div class="tpl-text">The <span class="ph">rise / growing prevalence</span> of <span class="ph">TOPIC</span> has generated considerable debate. Although this development carries certain benefits, I believe the <span class="ph">disadvantages / advantages</span> are ultimately more significant.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 · Advantages (2 max)</span><div class="tpl-text">The most significant advantage of <span class="ph">TOPIC</span> is that <span class="ph">ADVANTAGE 1</span>. <span class="ph">ELABORATE + EXAMPLE + LINK</span>. A secondary benefit is <span class="ph">ADVANTAGE 2</span>, which <span class="ph">EXPLAIN</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 · Disadvantages (2 max)</span><div class="tpl-text">However, the drawbacks are considerable. Chief among them is <span class="ph">DISADVANTAGE 1</span>. <span class="ph">ELABORATE + EXAMPLE + LINK</span>. A further concern is <span class="ph">DISADVANTAGE 2</span>, which could <span class="ph">NEGATIVE OUTCOME</span>, particularly for <span class="ph">AFFECTED GROUP</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 · Conclusion + verdict</span><div class="tpl-text">In conclusion, while <span class="ph">TOPIC</span> offers <span class="ph">ADVANTAGES BRIEFLY</span>, I maintain that the <span class="ph">disadvantages / advantages</span> — particularly <span class="ph">MAIN POINT</span> — outweigh them. <span class="ph">WHO</span> should therefore <span class="ph">RECOMMENDATION</span>.</div></div>
+    </div></div>
+  </div>
+  <div id="ad-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.5</span><span class="achip ac-sky">275 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">The widespread use of social media has changed how people communicate. Do the advantages of this development outweigh the disadvantages?</div></div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">Social media has <span class="hl-gold">fundamentally reshaped human communication</span>. While this transformation has brought undeniable benefits, I believe the disadvantages — particularly those related to mental health and misinformation — ultimately outweigh them.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">The most significant advantage is social media's ability to <span class="hl-sky">connect people across vast distances</span> at negligible cost. Families separated by emigration maintain close bonds through video calls, while activists organise around shared causes with unprecedented speed. The role of Twitter during the Arab Spring illustrates how these platforms can empower citizens in ways traditional channels cannot.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">However, the drawbacks are substantial. Foremost is the <span class="hl-gold">well-documented link between heavy social media use and declining mental health</span>, particularly among adolescents. Studies consistently report higher rates of anxiety and depression among teenagers spending more than three hours daily on these platforms. A further concern is the spread of misinformation: algorithms designed to maximise engagement routinely amplify false content, with devastating consequences for public health and democratic discourse.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">In conclusion, while social media offers genuine advantages in connectivity and civic participation, the <span class="hl-sage">psychological harm and informational dysfunction</span> it generates are more consequential. Governments and platform developers must implement stronger regulatory frameworks to mitigate these harms before they become irreversible.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TWO-PART QUESTION ─── -->
+<div class="chapter" id="t2-twopart">
+  <div class="chapter-hd">
+    <div class="chapter-badge cb-rose">❓</div>
+    <div class="chapter-hd-text"><h2>Two-Part Question Essay</h2><p>"Why is this happening? What can be done?" · Both questions must be fully answered</p></div>
+  </div>
+  <div class="callout callout-rose"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>Answering only one question = Band 5 cap.</strong><p>Even if your answer to Q1 is exceptional, ignoring or barely addressing Q2 will cap your Task Response at Band 5. Both body paragraphs must be equally developed.</p></div></div>
+  <div class="tab-bar">
+    <button class="tab-btn on" onclick="switchTab(this,'tp-tpl','tp-ans')">Template</button>
+    <button class="tab-btn" onclick="switchTab(this,'tp-ans','tp-tpl')">Model Answer</button>
+  </div>
+  <div id="tp-tpl" class="tab-panel on">
+    <div class="tpl-wrap"><div class="tpl-hd"><span class="tpl-hd-left">Two-part question template</span><span class="tpl-hd-pill">Replace gold boxes</span></div>
+    <div class="tpl-body">
+      <div class="tpl-para"><span class="tpl-label tl-sky">P1 · Signal both questions</span><div class="tpl-text"><span class="ph">TOPIC</span> is an issue of growing significance today. This essay will explore <span class="ph">PARAPHRASE Q1</span> before examining <span class="ph">PARAPHRASE Q2</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-sage">P2 · Full answer to Q1</span><div class="tpl-text">With regard to <span class="ph">Q1 TOPIC</span>, the primary reason is that <span class="ph">ANSWER / REASON 1</span>. <span class="ph">ELABORATE + EXAMPLE + LINK</span>. Furthermore, <span class="ph">SECONDARY REASON</span>, which further explains <span class="ph">Q1 ANSWER RESTATED</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-flame">P3 · Full answer to Q2</span><div class="tpl-text">Turning to <span class="ph">Q2 TOPIC</span>, <span class="ph">ANSWER</span>. <span class="ph">ELABORATE + EXAMPLE + LINK</span>. It is also important to note that <span class="ph">SECONDARY POINT</span>, which <span class="ph">ELABORATE</span>.</div></div>
+      <div class="tpl-para"><span class="tpl-label tl-rose">P4 · Conclusion covering BOTH</span><div class="tpl-text">In conclusion, <span class="ph">Q1 ANSWER IN ONE CLAUSE</span>, while <span class="ph">Q2 ANSWER IN ONE CLAUSE</span>. To address these challenges effectively, <span class="ph">WHO</span> must <span class="ph">ACTION</span>.</div></div>
+    </div></div>
+  </div>
+  <div id="tp-ans" class="tab-panel">
+    <div class="answer-wrap">
+      <div class="answer-hd"><div class="answer-hd-left"><span class="answer-hd-title">✦ Model Answer</span></div><div class="answer-chips"><span class="achip ac-gold">Band 8.5</span><span class="achip ac-sky">281 words</span></div></div>
+      <div class="question-strip"><div class="qs-label">Question</div><div class="qs-text">In many countries, the gap between rich and poor is widening. Why is this happening? What can governments do to reduce inequality?</div></div>
+      <div class="answer-body">
+        <div class="answer-para"><span class="ap-badge apb-sky">P1</span><p class="ap-text">Economic inequality has become an increasingly <span class="hl-gold">defining challenge</span> of the twenty-first century. This essay will explore the principal drivers of this trend before proposing practical government interventions to address it.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-sage">P2</span><p class="ap-text">The most significant factor behind rising inequality is the <span class="hl-sky">disproportionate benefits of technological advancement</span>. Automation has dramatically increased earnings for skilled workers while displacing low-skilled workers from routine jobs. This is compounded by globalisation of capital markets, which allows wealthy investors to accumulate returns far exceeding those available to wage earners — widening the income gap in ways conventional market forces cannot self-correct.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-flame">P3</span><p class="ap-text">Turning to government responses, the most impactful measure would be to <span class="hl-gold">reform progressive taxation systems</span> to ensure the highest earners contribute a fairer share to public revenues. These funds could be reinvested in quality public education and retraining programmes, equipping displaced workers with skills relevant to the modern economy. Scandinavia offers a compelling model: Denmark and Sweden, with their robust welfare states and education investment, consistently rank among the world's most equal developed economies.</p></div>
+        <div class="answer-para"><span class="ap-badge apb-rose">P4</span><p class="ap-text">In conclusion, inequality is driven primarily by technological disruption and capital concentration, while <span class="hl-sage">progressive fiscal policy and investment in human capital</span> represent the most effective government responses. Without decisive action, social cohesion and democratic stability may be placed at serious risk.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /t2 -->
+</div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+/* ─── NAV DATA ─── */
+const navData = {
+  t1: [
+    { section: 'Task 1 Charts', items: [
+      { id:'t1-line',    icon:'📈', label:'Line Graph'       },
+      { id:'t1-bar',     icon:'📊', label:'Bar Chart'        },
+      { id:'t1-pie',     icon:'🥧', label:'Pie Chart'        },
+      { id:'t1-table',   icon:'📋', label:'Table'            },
+      { id:'t1-process', icon:'⚙️', label:'Process Diagram'  },
+      { id:'t1-map',     icon:'🗺️', label:'Map'              },
+    ]}
+  ],
+  t2: [
+    { section: 'Task 2 Essays', items: [
+      { id:'t2-opinion', icon:'💬', label:'Opinion / Agree-Disagree'      },
+      { id:'t2-discuss', icon:'⚖️', label:'Discussion Essay'              },
+      { id:'t2-problem', icon:'🔧', label:'Problem & Solution'            },
+      { id:'t2-advdis',  icon:'📐', label:'Advantages & Disadvantages'   },
+      { id:'t2-twopart', icon:'❓', label:'Two-Part Question'             },
+    ]}
+  ]
+};
+
+let currentTask = 't1';
+
+function buildSidebar(task) {
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = '';
+  navData[task].forEach(g => {
+    const grp = document.createElement('div');
+    grp.className = 'sb-group';
+    grp.innerHTML = `<span class="sb-group-label">${g.section}</span>`;
+    g.items.forEach(item => {
+      const a = document.createElement('a');
+      a.className = 'sb-link';
+      a.href = '#' + item.id;
+      a.innerHTML = `<span class="sb-icon">${item.icon}</span><span>${item.label}</span>`;
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.sb-link').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+      });
+      grp.appendChild(a);
+    });
+    sb.appendChild(grp);
+  });
+}
+
+function switchTask(task, btn) {
+  currentTask = task;
+  document.querySelectorAll('.tsw-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.task-panel').forEach(p => p.classList.remove('on'));
+  document.getElementById(task).classList.add('on');
+  buildSidebar(task);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (task === 't1') initT1Charts();
+}
+
+function switchTab(btn, showId, hideId) {
+  const panel = btn.closest('.chapter') || btn.closest('.task-panel');
+  panel.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const showEl = document.getElementById(showId);
+  const hideEl = document.getElementById(hideId);
+  if (showEl) showEl.classList.add('on');
+  if (hideEl) hideEl.classList.remove('on');
+}
+
+/* ─── SCROLL SPY ─── */
+function scrollSpy() {
+  const links = document.querySelectorAll('.sb-link');
+  let best = null, bestDist = Infinity;
+  links.forEach(lnk => {
+    const el = document.getElementById(lnk.getAttribute('href').slice(1));
+    if (!el) return;
+    const d = Math.abs(el.getBoundingClientRect().top - 100);
+    if (d < bestDist) { bestDist = d; best = lnk; }
+  });
+  links.forEach(l => l.classList.remove('active'));
+  if (best) best.classList.add('active');
+}
+window.addEventListener('scroll', scrollSpy, { passive: true });
+
+/* ─── CHARTS ─── */
+const TICK  = { color: 'rgba(255,255,255,0.3)', font: { size: 11, family: 'Inter' } };
+const GRID  = { color: 'rgba(255,255,255,0.06)' };
+const LGND  = false;
+
+function initT1Charts() {
+  // Line chart
+  const lc = document.getElementById('lineChart');
+  if (lc && !lc._chart) {
+    lc._chart = new Chart(lc, {
+      type: 'line',
+      data: {
+        labels: ['2000','2004','2008','2012','2016','2020'],
+        datasets: [
+          { label:'South Korea', data:[49,65,79,88,93,97], borderColor:'#6CA0E8', backgroundColor:'transparent', borderWidth:2, pointRadius:4, pointBackgroundColor:'#6CA0E8', tension:.35 },
+          { label:'Australia',   data:[34,48,62,73,80,86], borderColor:'#52C99A', backgroundColor:'transparent', borderWidth:2, pointRadius:4, pointBackgroundColor:'#52C99A', tension:.35, borderDash:[6,3] },
+          { label:'Brazil',      data:[5,12,24,40,58,74],  borderColor:'#E8824C', backgroundColor:'transparent', borderWidth:2, pointRadius:4, pointBackgroundColor:'#E8824C', tension:.35, borderDash:[2,4] }
+        ]
+      },
+      options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:LGND } }, scales:{ x:{grid:GRID,ticks:TICK}, y:{min:0,max:100,grid:GRID,ticks:{...TICK,callback:v=>v+'%'}} } }
+    });
+  }
+  // Bar chart
+  const bc = document.getElementById('barChart');
+  if (bc && !bc._chart) {
+    bc._chart = new Chart(bc, {
+      type: 'bar',
+      data: {
+        labels: ['Brazil','India','USA','UK','Japan'],
+        datasets: [{ label:'Min/day', data:[225,152,116,105,51], backgroundColor:['#6CA0E8','#52C99A','#E8824C','#F0C060','#9B80E8'], borderRadius:6, borderSkipped:false }]
+      },
+      options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:LGND } }, scales:{ x:{grid:{display:false},ticks:TICK}, y:{grid:GRID,ticks:TICK} } }
+    });
+  }
+  // Pie charts
+  const pieColors = ['#6CA0E8','#52C99A','#E8824C','#9B80E8'];
+  const p1 = document.getElementById('pieChart1');
+  if (p1 && !p1._chart) {
+    p1._chart = new Chart(p1, {
+      type: 'doughnut',
+      data: { labels:['Coal','Nuclear','Gas','Renewables'], datasets:[{ data:[52,26,11,2], backgroundColor:pieColors, borderWidth:1, borderColor:'rgba(255,255,255,0.08)' }] },
+      options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:true, position:'bottom', labels:{ color:'rgba(255,255,255,0.4)', font:{size:10}, boxWidth:10, padding:8 } }, title:{ display:true, text:'1990', color:'rgba(255,255,255,0.5)', font:{size:11} } } }
+    });
+  }
+  const p2 = document.getElementById('pieChart2');
+  if (p2 && !p2._chart) {
+    p2._chart = new Chart(p2, {
+      type: 'doughnut',
+      data: { labels:['Coal','Nuclear','Gas','Renewables'], datasets:[{ data:[5,23,31,41], backgroundColor:pieColors, borderWidth:1, borderColor:'rgba(255,255,255,0.08)' }] },
+      options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:true, position:'bottom', labels:{ color:'rgba(255,255,255,0.4)', font:{size:10}, boxWidth:10, padding:8 } }, title:{ display:true, text:'2020', color:'rgba(255,255,255,0.5)', font:{size:11} } } }
+    });
+  }
+}
+
+/* ─── INIT ─── */
+buildSidebar('t1');
+setTimeout(initT1Charts, 300);
+</script>
+</body>
+</html>
